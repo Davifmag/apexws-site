@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ApexWS — Web Solutions, SaaS & Desenvolvimento</title>
+
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --apex-navy: #072a52;
+      --apex-navy-deep: #041830;
+      --apex-cyan: #00b4ff;
+      --apex-cyan-glow: rgba(0, 180, 255, 0.25);
+      --apex-dark: #050b14;
+      --apex-surface: #0d1626;
+      --apex-light: #f8fafc;
+      --apex-muted: #94a3b8;
+      --font-heading: 'Space Grotesk', sans-serif;
+      --font-body: 'Inter', sans-serif;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--apex-light);
+      color: #1e293b;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, h5, .brand-font {
+      font-family: var(--font-heading);
+      letter-spacing: -0.02em;
+    }
+
+    /* ===== NAVBAR ===== */
+    .navbar-apex {
+      background: rgba(5, 11, 20, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(0, 180, 255, 0.15);
+      transition: all 0.3s ease;
+    }
+    .navbar-apex .nav-link {
+      color: #cbd5e1;
+      font-weight: 500;
+      font-size: 0.95rem;
+      padding: 0.5rem 0.9rem !important;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+    }
+    .navbar-apex .nav-link:hover,
+    .navbar-apex .nav-link.active {
+      color: #fff;
+      background: rgba(0, 180, 255, 0.12);
+    }
+    .navbar-apex .nav-link.active {
+      color: var(--apex-cyan);
+    }
+
+    /* ===== LOGO SVG ===== */
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .brand-text {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1.45rem;
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+    .brand-text .apex { color: #ffffff; }
+    .brand-text .ws { color: var(--apex-cyan); }
+
+    /* ===== BOTÕES ===== */
+    .btn-cyan {
+      background: linear-gradient(135deg, #00b4ff 0%, #0088cc 100%);
+      color: #fff;
+      font-weight: 600;
+      border: none;
+      border-radius: 10px;
+      padding: 0.65rem 1.35rem;
+      box-shadow: 0 6px 20px var(--apex-cyan-glow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-cyan:hover {
+      color: #fff;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(0, 180, 255, 0.4);
+    }
+    .btn-outline-cyan {
+      border: 1.5px solid var(--apex-cyan);
+      color: var(--apex-cyan);
+      font-weight: 600;
+      border-radius: 10px;
+      padding: 0.65rem 1.35rem;
+      background: transparent;
+      transition: all 0.2s ease;
+    }
+    .btn-outline-cyan:hover {
+      background: var(--apex-cyan);
+      color: #041830;
+    }
+
+    /* ===== HERO ===== */
+    .hero-section {
+      background:
+        radial-gradient(circle at 80% 20%, rgba(0, 180, 255, 0.22), transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(7, 42, 82, 0.9), transparent 55%),
+        linear-gradient(160deg, #041830 0%, #050b14 100%);
+      color: #fff;
+      padding: 6.5rem 0 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(0, 180, 255, 0.05) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(0, 180, 255, 0.05) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(circle at center, black 30%, transparent 80%);
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0, 180, 255, 0.12);
+      border: 1px solid rgba(0, 180, 255, 0.35);
+      color: var(--apex-cyan);
+      padding: 0.4rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .hero-title {
+      font-size: clamp(2.3rem, 5vw, 3.8rem);
+      font-weight: 700;
+      line-height: 1.08;
+    }
+    .hero-title .highlight {
+      color: var(--apex-cyan);
+      position: relative;
+    }
+    .hero-sub {
+      color: #94a3b8;
+      font-size: 1.125rem;
+      max-width: 540px;
+      line-height: 1.65;
+    }
+
+    /* Mockup flutuante no Hero */
+    .hero-mockup {
+      background: rgba(13, 22, 38, 0.8);
+      border: 1px solid rgba(0, 180, 255, 0.25);
+      border-radius: 18px;
+      padding: 1.25rem;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(8px);
+    }
+    .mockup-bar {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 1rem;
+    }
+    .mockup-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: rgba(255,255,255,0.2);
+    }
+    .mockup-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 0.9rem;
+    }
+
+    /* ===== SEÇÕES / CARDS ===== */
+    .section-padding {
+      padding: 5rem 0;
+    }
+    .section-dark {
+      background: linear-gradient(180deg, #050b14 0%, #081221 100%);
+      color: #fff;
+    }
+    .section-dark .text-muted-apex { color: #94a3b8; }
+
+    .section-tag {
+      color: var(--apex-cyan);
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 0.5rem;
+      display: inline-block;
+    }
+
+    .feature-card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 1.75rem;
+      height: 100%;
+      transition: all 0.25s ease;
+    }
+    .feature-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--apex-cyan);
+      box-shadow: 0 18px 40px rgba(0, 180, 255, 0.14);
+    }
+    .feature-icon {
+      width: 52px; height: 52px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      background: rgba(0, 180, 255, 0.12);
+      color: #0088cc;
+      margin-bottom: 1rem;
+    }
+
+    .card-dark {
+      background: var(--apex-surface);
+      border: 1px solid rgba(0, 180, 255, 0.18);
+      border-radius: 16px;
+      padding: 1.75rem;
+      height: 100%;
+      transition: all 0.25s ease;
+    }
+    .card-dark:hover {
+      border-color: var(--apex-cyan);
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(0, 180, 255, 0.16);
+    }
+
+    .stat-number {
+      font-family: var(--font-heading);
+      font-size: 2.3rem;
+      font-weight: 700;
+      color: var(--apex-cyan);
+      line-height: 1;
+    }
+
+    /* Portfólio / Blog */
+    .portfolio-card {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+      background: #fff;
+      transition: all 0.25s ease;
+    }
+    .portfolio-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 38px rgba(7, 42, 82, 0.12);
+    }
+    .portfolio-thumb {
+      height: 190px;
+      background: linear-gradient(135deg, var(--apex-navy) 0%, #0d3b6e 60%, #00b4ff 130%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.9);
+      font-size: 2.4rem;
+      position: relative;
+    }
+    .portfolio-thumb::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255,255,255,0.12) 1px, transparent 1px);
+      background-size: 18px 18px;
+    }
+    .tag-pill {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(0, 180, 255, 0.12);
+      color: #0088cc;
+    }
+
+    /* ===== VIEWS SPA ===== */
+    .page-view {
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+    .page-view.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== FOOTER ===== */
+    .footer-apex {
+      background: #041830;
+      color: #94a3b8;
+      padding: 4rem 0 2rem;
+      border-top: 1px solid rgba(0, 180, 255, 0.15);
+    }
+    .footer-apex a {
+      color: #cbd5e1;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-apex a:hover { color: var(--apex-cyan); }
+
+    /* ===== AGENDAMENTO ===== */
+    .slot-btn {
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      border-radius: 8px;
+      padding: 0.5rem 0.75rem;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: all 0.15s;
+    }
+    .slot-btn.selected,
+    .slot-btn:hover {
+      background: var(--apex-cyan);
+      border-color: var(--apex-cyan);
+      color: #041830;
+      font-weight: 700;
+    }
+
+    /* Ajustes mobile */
+    @media (max-width: 991.98px) {
+      .navbar-collapse {
+        background: #081221;
+        border-radius: 14px;
+        padding: 1rem;
+        margin-top: 0.75rem;
+        border: 1px solid rgba(0, 180, 255, 0.18);
+      }
+      .hero-section { padding: 4rem 0 3.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= NAVBAR ================= -->
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-apex sticky-top py-3">
+    <div class="container">
+      <a class="brand-logo" href="#home" onclick="navigateTo('home')">
+        <!-- Ícone SVG fiel à logo ApexWS -->
+        <svg width="44" height="34" viewBox="0 0 180 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Chevron externo azul-marinho/claro -->
+          <path d="M75 12L128 72H105L75 36L45 72H22L75 12Z" fill="#072A52" stroke="#00B4FF" stroke-width="1.5"/>
+          <!-- Chevron interno ciano -->
+          <path d="M75 48L100 78L75 70L50 78L75 48Z" fill="#00B4FF"/>
+          <!-- Trilhas de circuito -->
+          <path d="M108 62H130L142 49" stroke="#00B4FF" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="144" cy="47" r="5" stroke="#00B4FF" stroke-width="3.5"/>
+          <path d="M112 70H136L152 54" stroke="#00B4FF" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="154" cy="52" r="5" stroke="#00B4FF" stroke-width="3.5"/>
+          <path d="M116 78H142L160 62" stroke="#00B4FF" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="162" cy="60" r="5" stroke="#00B4FF" stroke-width="3.5"/>
+        </svg>
+        <span class="brand-text"><span class="apex">Apex</span><span class="ws">WS</span></span>
+      </a>
+
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link active" data-nav="home" href="#home" onclick="navigateTo('home')">Home</a></li>
+          <li class="nav-item"><a class="nav-link" data-nav="sobre" href="#sobre" onclick="navigateTo('sobre')">Sobre</a></li>
+          <li class="nav-item"><a class="nav-link" data-nav="servicos" href="#servicos" onclick="navigateTo('servicos')">Serviços</a></li>
+          <li class="nav-item"><a class="nav-link" data-nav="portfolio" href="#portfolio" onclick="navigateTo('portfolio')">Portfólio</a></li>
+          <li class="nav-item"><a class="nav-link" data-nav="blog" href="#blog" onclick="navigateTo('blog')">Blog</a></li>
+          <li class="nav-item"><a class="nav-link" data-nav="contato" href="#contato" onclick="navigateTo('contato')">Contato</a></li>
+        </ul>
+        <div class="d-flex flex-column flex-lg-row gap-2 align-items-stretch align-items-lg-center">
+          <!-- Link para o sistema externo de agendas e contratos -->
+          <a href="https://sistema.apexws.com.br" target="_blank" rel="noopener"
+             class="btn btn-outline-cyan btn-sm px-3">
+            <i class="bi bi-box-arrow-in-right me-1"></i> Área do Cliente
+          </a>
+          <button class="btn btn-cyan btn-sm px-3" data-bs-toggle="modal" data-bs-target="#modalAgendamento">
+            <i class="bi bi-calendar-check me-1"></i> Agendar
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ================= VIEW: HOME ================= -->
+  <main id="view-home" class="page-view active">
+    <!-- HERO -->
+    <section class="hero-section">
+      <div class="container position-relative">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-7">
+            <div class="hero-badge mb-3">
+              <span class="d-inline-block rounded-circle" style="width:8px;height:8px;background:#00b4ff;"></span>
+              ApexWS Web Solutions
+            </div>
+            <h1 class="hero-title mb-3">
+              Tecnologia sob medida para elevar o <span class="highlight">ápice</span> do seu negócio.
+            </h1>
+            <p class="hero-sub mb-4">
+              Desenvolvimento de sistemas, plataformas SaaS e soluções web corporativas com performance, segurança e design moderno. Gestão inteligente de agendas e contratos integrada ao seu fluxo.
+            </p>
+            <div class="d-flex flex-wrap gap-3">
+              <button class="btn btn-cyan" data-bs-toggle="modal" data-bs-target="#modalAgendamento">
+                <i class="bi bi-calendar2-week me-2"></i> Agendar uma reunião
+              </button>
+              <button class="btn btn-outline-cyan" onclick="navigateTo('servicos')">
+                Conhecer serviços <i class="bi bi-arrow-right ms-1"></i>
+              </button>
+            </div>
+
+            <div class="row g-4 mt-4 pt-3 border-top border-secondary border-opacity-25">
+              <div class="col-4">
+                <div class="stat-number">+50</div>
+                <small class="text-secondary">Projetos entregues</small>
+              </div>
+              <div class="col-4">
+                <div class="stat-number">99.9%</div>
+                <small class="text-secondary">Uptime em SaaS</small>
+              </div>
+              <div class="col-4">
+                <div class="stat-number">24/7</div>
+                <small class="text-secondary">Suporte dedicado</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="hero-mockup">
+              <div class="mockup-bar">
+                <span class="mockup-dot" style="background:#ff5f56;"></span>
+                <span class="mockup-dot" style="background:#ffbd2e;"></span>
+                <span class="mockup-dot" style="background:#27c93f;"></span>
+                <span class="ms-auto small text-secondary">app.apexws.com.br</span>
+              </div>
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <div>
+                  <div class="small text-secondary">Painel de Gestão</div>
+                  <div class="fw-bold fs-6">Agendas & Contratos</div>
+                </div>
+                <span class="badge bg-success bg-opacity-25 text-success">Online</span>
+              </div>
+              <div class="row g-2 mb-3">
+                <div class="col-6">
+                  <div class="mockup-card">
+                    <div class="small text-secondary">Contratos ativos</div>
+                    <div class="fs-4 fw-bold text-white">128</div>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="mockup-card">
+                    <div class="small text-secondary">Agendas hoje</div>
+                    <div class="fs-4 fw-bold" style="color:#00b4ff;">14</div>
+                  </div>
+                </div>
+              </div>
+              <div class="mockup-card">
+                <div class="d-flex justify-content-between small mb-2">
+                  <span class="text-secondary">Próximo compromisso</span>
+                  <span style="color:#00b4ff;">09:30</span>
+                </div>
+                <div class="fw-semibold small mb-1">Reunião de Alinhamento — Projeto SaaS</div>
+                <div class="progress" style="height:6px; background:rgba(255,255,255,0.08);">
+                  <div class="progress-bar" style="width:72%; background:#00b4ff;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVIÇOS RESUMIDOS -->
+    <section class="section-padding">
+      <div class="container">
+        <div class="text-center mb-5">
+          <span class="section-tag">O que fazemos</span>
+          <h2 class="fw-bold">Soluções completas em Web & SaaS</h2>
+          <p class="text-muted mx-auto" style="max-width:600px;">
+            Da concepção do produto à evolução contínua, unimos engenharia sólida e experiência de usuário.
+          </p>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-4">
+            <div class="feature-card">
+              <div class="feature-icon"><i class="bi bi-code-slash"></i></div>
+              <h4 class="h5 fw-bold">Desenvolvimento Web</h4>
+              <p class="text-muted mb-0">Sistemas sob medida, portais corporativos e aplicações responsivas de alta performance.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="feature-card">
+              <div class="feature-icon"><i class="bi bi-cloud-check"></i></div>
+              <h4 class="h5 fw-bold">Plataformas SaaS</h4>
+              <p class="text-muted mb-0">Arquitetura multi-tenant, assinaturas, painéis analíticos e escalabilidade em nuvem.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="feature-card">
+              <div class="feature-icon"><i class="bi bi-calendar-range"></i></div>
+              <h4 class="h5 fw-bold">Gestão de Agendas & Contratos</h4>
+              <p class="text-muted mb-0">Automação de agendamentos, controle de vigência contratual e assinatura digital.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA FAIXA -->
+    <section class="section-dark py-5">
+      <div class="container">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-8">
+            <h3 class="fw-bold mb-2">Pronto para transformar sua operação?</h3>
+            <p class="text-muted-apex mb-0">Escolha um horário diretamente na nossa agenda ou fale com um especialista pelo WhatsApp.</p>
+          </div>
+          <div class="col-lg-4 d-flex flex-column flex-sm-row gap-2 justify-content-lg-end">
+            <button class="btn btn-cyan" data-bs-toggle="modal" data-bs-target="#modalAgendamento">Agendar horário</button>
+            <button class="btn btn-outline-cyan" onclick="navigateTo('contato')">Falar conosco</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= VIEW: SOBRE ================= -->
+  <main id="view-sobre" class="page-view">
+    <section class="section-dark py-5">
+      <div class="container">
+        <span class="section-tag">Sobre a ApexWS</span>
+        <h1 class="fw-bold mb-3">Engenharia e estratégia no topo da web</h1>
+        <p class="text-muted-apex" style="max-width:680px;">
+          Nascemos para simplificar operações complexas. O nome <strong>Apex</strong> representa o cume da excelência técnica e de produto; <strong>WS (Web Solutions)</strong> traduz nossa especialidade em soluções digitais conectadas.
+        </p>
+      </div>
+    </section>
+    <section class="section-padding">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="feature-card">
+              <div class="feature-icon"><i class="bi bi-bullseye"></i></div>
+              <h5 class="fw-bold">Missão</h5>
+              <p class="text-muted mb-0">Entregar software robusto e SaaS que gerem eficiência real e retorno mensurável.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="feature-card">
+              <div class="feature-icon"><i class="bi bi-eye"></i></div>
+              <h5 class="fw-bold">Visão</h5>
+              <p class="text-muted mb-0">Ser referência em soluções web corporativas com gestão inteligente de processos.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="feature-card">
+              <div class="feature-icon"><i class="bi bi-shield-check"></i></div>
+              <h5 class="fw-bold">Valores</h5>
+              <p class="text-muted mb-0">Transparência, código limpo, segurança por padrão e proximidade com o cliente.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= VIEW: SERVIÇOS ================= -->
+  <main id="view-servicos" class="page-view">
+    <section class="section-dark py-5">
+      <div class="container">
+        <span class="section-tag">Serviços</span>
+        <h1 class="fw-bold mb-2">Do sistema sob medida ao SaaS completo</h1>
+        <p class="text-muted-apex">Arquitetura, desenvolvimento, implantação e evolução contínua.</p>
+      </div>
+    </section>
+    <section class="section-padding">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-md-6">
+            <div class="feature-card">
+              <h4 class="h5 fw-bold"><i class="bi bi-window-stack text-primary me-2"></i>Sistemas Corporativos</h4>
+              <p class="text-muted">ERPs, CRMs e painéis internos desenhados conforme o fluxo da sua empresa.</p>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="feature-card">
+              <h4 class="h5 fw-bold"><i class="bi bi-layers text-primary me-2"></i>SaaS Multi-tenant</h4>
+              <p class="text-muted">Produtos prontos para escalar com planos, cobrança recorrente e gestão de usuários.</p>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="feature-card">
+              <h4 class="h5 fw-bold"><i class="bi bi-calendar-check text-primary me-2"></i>Gestão de Agendas & Contratos</h4>
+              <p class="text-muted">Módulo especializado para agendamento online, controle de vigência e documentos.</p>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="feature-card">
+              <h4 class="h5 fw-bold"><i class="bi bi-gear-wide-connected text-primary me-2"></i>Integrações & Automação</h4>
+              <p class="text-muted">APIs, webhooks, notificações e conexão com ferramentas de pagamento e comunicação.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= VIEW: PORTFÓLIO ================= -->
+  <main id="view-portfolio" class="page-view">
+    <section class="section-dark py-5">
+      <div class="container">
+        <span class="section-tag">Portfólio</span>
+        <h1 class="fw-bold mb-2">Projetos em destaque</h1>
+        <p class="text-muted-apex">Soluções reais entregues para empresas e profissionais.</p>
+      </div>
+    </section>
+    <section class="section-padding">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-4">
+            <div class="portfolio-card">
+              <div class="portfolio-thumb"><i class="bi bi-calendar2-range"></i></div>
+              <div class="p-4">
+                <span class="tag-pill">SaaS · Gestão</span>
+                <h5 class="fw-bold mt-2">Sistema de Agenda & Contratos</h5>
+                <p class="text-muted small mb-0">Plataforma completa para agendamento, controle de contratos e notificações automáticas.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="portfolio-card">
+              <div class="portfolio-thumb"><i class="bi bi-graph-up-arrow"></i></div>
+              <div class="p-4">
+                <span class="tag-pill">Dashboard · Finanças</span>
+                <h5 class="fw-bold mt-2">App de Finanças Corporativas</h5>
+                <p class="text-muted small mb-0">Visualização de fluxo de caixa, relatórios e conciliação com foco em UX responsiva.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="portfolio-card">
+              <div class="portfolio-thumb"><i class="bi bi-globe2"></i></div>
+              <div class="p-4">
+                <span class="tag-pill">Web · Institucional</span>
+                <h5 class="fw-bold mt-2">Portal B2B de Serviços</h5>
+                <p class="text-muted small mb-0">Site institucional com área de propostas, agendamento e captação qualificada de leads.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= VIEW: BLOG ================= -->
+  <main id="view-blog" class="page-view">
+    <section class="section-dark py-5">
+      <div class="container">
+        <span class="section-tag">Blog & Insights</span>
+        <h1 class="fw-bold mb-2">Conteúdo sobre tecnologia e gestão</h1>
+        <p class="text-muted-apex">Artigos práticos sobre SaaS, desenvolvimento e produtividade.</p>
+      </div>
+    </section>
+    <section class="section-padding">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="feature-card">
+              <span class="tag-pill">SaaS</span>
+              <h5 class="fw-bold mt-3">Como escolher a arquitetura ideal para seu SaaS</h5>
+              <p class="text-muted small">Multi-tenancy, custos em nuvem e escalabilidade desde o MVP.</p>
+              <small class="text-secondary">Leitura · 6 min</small>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="feature-card">
+              <span class="tag-pill">Gestão</span>
+              <h5 class="fw-bold mt-3">Automatizar agendas reduz faltas em até 35%</h5>
+              <p class="text-muted small">Lembretes inteligentes e confirmação em dois cliques.</p>
+              <small class="text-secondary">Leitura · 4 min</small>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="feature-card">
+              <span class="tag-pill">UX / UI</span>
+              <h5 class="fw-bold mt-3">Design responsivo que converte no mobile</h5>
+              <p class="text-muted small">Boas práticas com Bootstrap e componentes acessíveis.</p>
+              <small class="text-secondary">Leitura · 5 min</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= VIEW: CONTATO ================= -->
+  <main id="view-contato" class="page-view">
+    <section class="section-dark py-5">
+      <div class="container">
+        <span class="section-tag">Contato</span>
+        <h1 class="fw-bold mb-2">Vamos conversar sobre seu projeto</h1>
+        <p class="text-muted-apex">Preencha o formulário ou agende diretamente um horário.</p>
+      </div>
+    </section>
+    <section class="section-padding">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-7">
+            <div class="feature-card">
+              <h4 class="fw-bold mb-3">Envie uma mensagem</h4>
+              <form onsubmit="event.preventDefault(); alert('Mensagem enviada! (Protótipo visual)');">
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label small fw-semibold">Nome</label>
+                    <input type="text" class="form-control" required placeholder="Seu nome">
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label small fw-semibold">E-mail ou WhatsApp</label>
+                    <input type="text" class="form-control" required placeholder="contato@empresa.com">
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label small fw-semibold">Assunto</label>
+                    <select class="form-select">
+                      <option>Desenvolvimento de Sistema</option>
+                      <option>Plataforma SaaS</option>
+                      <option>Gestão de Agendas & Contratos</option>
+                      <option>Outros serviços</option>
+                    </select>
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label small fw-semibold">Mensagem</label>
+                    <textarea class="form-control" rows="4" required placeholder="Conte brevemente sua necessidade..."></textarea>
+                  </div>
+                  <div class="col-12 d-flex flex-wrap gap-2">
+                    <button type="submit" class="btn btn-cyan">Enviar mensagem</button>
+                    <a href="https://wa.me/5500000000000" target="_blank" class="btn btn-outline-success">
+                      <i class="bi bi-whatsapp me-1"></i> Chamar no WhatsApp
+                    </a>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <div class="feature-card bg-light">
+              <h5 class="fw-bold mb-3">Atendimento direto</h5>
+              <p class="mb-2"><i class="bi bi-envelope text-primary me-2"></i> contato@apexws.com.br</p>
+              <p class="mb-2"><i class="bi bi-telephone text-primary me-2"></i> (00) 0000-0000</p>
+              <p class="mb-4"><i class="bi bi-geo-alt text-primary me-2"></i> Atendimento remoto — Brasil</p>
+              <hr>
+              <h6 class="fw-bold">Precisa de um horário?</h6>
+              <p class="text-muted small">Use nosso agendamento online para escolher data e horário disponíveis.</p>
+              <button class="btn btn-cyan w-100" data-bs-toggle="modal" data-bs-target="#modalAgendamento">
+                <i class="bi bi-calendar2-plus me-2"></i> Abrir agenda
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer-apex">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-5">
+          <a class="brand-logo mb-3" href="#home" onclick="navigateTo('home')">
+            <svg width="38" height="30" viewBox="0 0 180 110" fill="none">
+              <path d="M75 12L128 72H105L75 36L45 72H22L75 12Z" fill="#ffffff"/>
+              <path d="M75 48L100 78L75 70L50 78L75 48Z" fill="#00B4FF"/>
+              <path d="M108 62H130L142 49" stroke="#00B4FF" stroke-width="4"/>
+              <circle cx="144" cy="47" r="5" stroke="#00B4FF" stroke-width="3.5"/>
+              <path d="M112 70H136L152 54" stroke="#00B4FF" stroke-width="4"/>
+              <circle cx="154" cy="52" r="5" stroke="#00B4FF" stroke-width="3.5"/>
+            </svg>
+            <span class="brand-text"><span class="apex">Apex</span><span class="ws">WS</span></span>
+          </a>
+          <p class="small mb-0" style="max-width:360px;">
+            Web Solutions, SaaS e desenvolvimento sob medida. Conectando tecnologia e gestão para impulsionar resultados.
+          </p>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h6 class="text-white fw-bold mb-3">Navegação</h6>
+          <ul class="list-unstyled small d-grid gap-2">
+            <li><a href="#sobre" onclick="navigateTo('sobre')">Sobre</a></li>
+            <li><a href="#servicos" onclick="navigateTo('servicos')">Serviços</a></li>
+            <li><a href="#portfolio" onclick="navigateTo('portfolio')">Portfólio</a></li>
+            <li><a href="#blog" onclick="navigateTo('blog')">Blog</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-4">
+          <h6 class="text-white fw-bold mb-3">Sistema & Contato</h6>
+          <ul class="list-unstyled small d-grid gap-2">
+            <li><a href="https://sistema.apexws.com.br" target="_blank">Área do Cliente (Agendas & Contratos) <i class="bi bi-box-arrow-up-right ms-1"></i></a></li>
+            <li><a href="#contato" onclick="navigateTo('contato')">Fale conosco</a></li>
+            <li><a href="#" data-bs-toggle="modal" data-bs-target="#modalAgendamento">Agendamento online</a></li>
+          </ul>
+        </div>
+      </div>
+      <hr class="border-secondary my-4 opacity-25">
+      <div class="d-flex flex-column flex-md-row justify-content-between small">
+        <span>© 2026 ApexWS Web Solutions. Todos os direitos reservados.</span>
+        <span>Protótipo visual — Bootstrap 5</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= MODAL: AGENDAMENTO PÚBLICO ================= -->
+  <div class="modal fade" id="modalAgendamento" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg rounded-4">
+        <div class="modal-header bg-dark text-white rounded-top-4">
+          <h5 class="modal-title fw-bold"><i class="bi bi-calendar2-week text-info me-2"></i>Agendar Atendimento</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4">
+          <p class="text-muted small">Selecione uma data e um horário disponível (simulação do fluxo do seu sistema):</p>
+          <div class="mb-3">
+            <label class="form-label small fw-semibold">Data</label>
+            <input type="date" class="form-control" id="agendaData">
+          </div>
+          <div class="mb-3">
+            <label class="form-label small fw-semibold">Horários disponíveis</label>
+            <div class="d-flex flex-wrap gap-2" id="slotsContainer">
+              <button type="button" class="slot-btn" onclick="selectSlot(this)">09:00</button>
+              <button type="button" class="slot-btn" onclick="selectSlot(this)">10:30</button>
+              <button type="button" class="slot-btn" onclick="selectSlot(this)">14:00</button>
+              <button type="button" class="slot-btn" onclick="selectSlot(this)">15:30</button>
+              <button type="button" class="slot-btn" onclick="selectSlot(this)">17:00</button>
+            </div>
+          </div>
+          <div class="mb-2">
+            <label class="form-label small fw-semibold">Seu nome / empresa</label>
+            <input type="text" class="form-control" placeholder="Ex.: João Silva — Empresa X">
+          </div>
+        </div>
+        <div class="modal-footer border-0">
+          <button class="btn btn-light" data-bs-dismiss="modal">Cancelar</button>
+          <button class="btn btn-cyan" onclick="confirmarAgendamento()">Confirmar agendamento</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5.3 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Navegação SPA entre páginas do protótipo
+    function navigateTo(page) {
+      document.querySelectorAll('.page-view').forEach(v => v.classList.remove('active'));
+      const target = document.getElementById('view-' + page);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.navbar-apex .nav-link').forEach(l => {
+        l.classList.toggle('active', l.dataset.nav === page);
+      });
+
+      // Fecha menu mobile se aberto
+      const navCollapse = document.getElementById('navMenu');
+      if (navCollapse.classList.contains('show')) {
+        bootstrap.Collapse.getInstance(navCollapse)?.hide();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Seleção de horário no modal
+    function selectSlot(btn) {
+      document.querySelectorAll('.slot-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+    }
+
+    function confirmarAgendamento() {
+      const data = document.getElementById('agendaData').value;
+      const slot = document.querySelector('.slot-btn.selected');
+      if (!data || !slot) {
+        alert('Por favor, escolha uma data e um horário.');
+        return;
+      }
+      alert(`Agendamento solicitado para ${data} às ${slot.textContent}! (No ambiente real, isso enviaria para o sistema de agendas/contratos).`);
+      bootstrap.Modal.getInstance(document.getElementById('modalAgendamento')).hide();
+    }
+
+    // Define data mínima de hoje no input date
+    document.addEventListener('DOMContentLoaded', () => {
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('agendaData').min = today;
+      document.getElementById('agendaData').value = today;
+    });
+  </script>
+</body>
+</html>

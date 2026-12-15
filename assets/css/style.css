@@ -1,0 +1,361 @@
+:root {
+    --apex-navy: #072A52;
+    --apex-navy-deep: #041830;
+    --apex-cyan: #00B4FF;
+    --apex-cyan-glow: rgba(0, 180, 255, 0.25);
+    --apex-dark: #050B14;
+    --apex-surface: #0D1626;
+    --apex-light: #F8FAFC;
+    --apex-muted: #94A3B8;
+    --font-heading: 'Space Grotesk', sans-serif;
+    --font-body: 'Inter', sans-serif;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--apex-light);
+    color: #1E293B;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, .brand-font {
+    font-family: var(--font-heading);
+    letter-spacing: -0.02em;
+}
+
+/* ===== NAVBAR ===== */
+.navbar-apex {
+    background: rgba(5, 11, 20, 0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0, 180, 255, 0.15);
+    transition: all 0.03s ease;
+}
+
+.navbar-apex .nav-link {
+    position: relative;
+    color: #CBD5E1;
+    font-weight: 500;
+    font-size: 0.95rem;
+    padding: 0.5rem 0.95rem !important;
+    background: transparent;
+    border-radius: 0;
+    z-index: 1;
+    transition: color 0.25s ease, text-shadow 0.25s ease;
+}
+
+/* Sombreado difuso atrás do item ativos/hover (sem bloco retangular) */
+.navbar-apex .nav-link::before {
+    content: "";
+    position: absolute;
+    inset: 2px 0;
+    background: radial-gradient(ellipse at center, rgba(0, 180, 255, 0.28) 0%, rgba(0, 180, 255, 0) 72%);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.navbar-apex .nav-link:hover,
+.navbar-apex .nav-link.active {
+    color: var(--apex-cyan);
+    background: transparent;
+    text-shadow: 0 0 10px rgba(0, 180, 255, 0.8), 0 0 22px rgba(0, 180, 255, 0.35);
+}
+
+.navbar-apex .nav-link:hover::before,
+.navbar-apex .nav-link.active::before {
+    opacity: 1;
+}
+
+/* ===== LOGO ===== */
+.brand-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+}
+
+.brand-text {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.45rem;
+    line-height: 1;
+    letter-spacing: -0.03rem;
+}
+
+.brand-text .apex { color: #FFFFFF; }
+
+.brand-text .ws { color: var(--apex-cyan); }
+
+/* ===== BOTÕES ===== */
+.btn-cyan {
+    background: linear-gradient(135deg, #00B4FF 0%, #0088CC 100%);
+    color: #FFF;
+    font-weight: 600;
+    border: none;
+    border-radius: 10px;
+    padding: 0.65rem 1.35rem;
+    box-shadow: 0 6px 20px var(--apex-cyan-glow);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-cyan:hover {
+    color: #FFF;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgba(0, 180, 255, 0.4);
+}
+
+.btn-outline-cyan {
+    border: 1.5px solid var(--apex-cyan);
+    color: var(--apex-cyan);
+    font-weight: 600;
+    border-radius: 10px;
+    padding: 0.65rem 1.35rem;
+    background: transparent;
+    transition: all 0.2rem ease;
+}
+
+.btn-outline-cyan:hover {
+    background: var(--apex-cyan);
+    color: #041830;
+}
+
+/* ===== HERO & PÁGINAS INTERNAS ===== */
+.hero-section {
+    background: 
+      radial-gradient(circle at 80% 20%, rgba(0, 180, 255, 0.22), transparent 45%),
+      radial-gradient(circle at 15% 85%, rgba(7, 42, 82, 0.9), transparent 55%),
+      linear-gradient(160deg, #041830 0%, #050B14 100%);
+    color: #FFF;
+    padding: 6.5rem 0 5rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-section::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(rgba(0, 180, 255, 0.05) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(0, 180, 255, 0.05) 1x, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(circle at center, black 30%, transparent 80%);
+    pointer-events: none;
+}
+
+.page-header {
+    background: linear-gradient(160deg, #041830 0%, #050B14 100%);
+    color: #FFF;
+    padding: 4.5rem 0 3.5rem;
+    border-bottom: 1px solid rgba(0, 180, 255, 0.15);
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0, 180, 255, 0.12);
+    border: 1px solid rgba(0, 180, 255, 0.35);
+    color: var(--apex-cyan);
+    padding: 0.4rem 0.95rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.hero-title {
+    font-size: clamp(2.3rem, 5vw, 3.8rem);
+    font-weight: 700;
+    line-height: 1.08;
+}
+
+.hero-title .highlight { color: var(--apex-cyan); }
+
+.hero-sub {
+    color: #94A3B8;
+    font-size: 1.125rem;
+    max-width: 540px;
+    line-height: 1.65;
+}
+
+/* Mockup Hero */
+.hero-mockup {
+    background: rgba(13, 22, 38, 0.8);
+    border: 1px solid rgba(0, 180, 255, 0.25);
+    border-radius: 18px;
+    padding: 1.25rem;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(8px);
+}
+
+.mockup-bar {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 1rem;
+}
+
+.mockup-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.mockup-card {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 0.9rem;
+}
+
+/* ===== SEÇÕES E CARDS ===== */
+.section-padding { padding: 5rem 0; }
+
+.section-dark {
+    background: linear-gradient(180deg, #050B14 0%, #081221 100%);
+    color: #FFF;
+}
+
+.section-dark .text-muted-apex { color: #94A3B8; }
+
+.section-tag {
+    color: var(--apex-cyan);
+    font-weight: 700;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12rem;
+    margin-bottom: 0.5rem;
+    display: inline-block;
+}
+
+.feature-card {
+    background: #FFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 16px;
+    padding: 1.75rem;
+    height: 100%;
+    transition: all 0.25s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--apex-cyan);
+    box-shadow: 0 18px 40px rgba(0, 180, 255, 0.14);
+}
+
+.feature-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    background-color: rgba(0, 180, 255, 0.12);
+    color: #0088CC;
+    margin-bottom: 1rem;
+}
+
+.stat-number {
+    font-family: var(--font-heading);
+    font-size: 2.3rem;
+    font-weight: 700;
+    color: var(--apex-cyan);
+    line-height: 1;
+}
+
+.portfolio-card {
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid #E2E8F0;
+    background: #FFF;
+    transition: all 0.25s ease;
+    height: 100%;
+}
+
+.portfolio-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 18px 38px rgba(7, 42, 82, 0.12);
+}
+
+.portfolio-thumb {
+    height: 190px;
+    background: linear-gradient(135deg, var(--apex-navy) 0%, #0D3B6E 60%, #00B4FF 130%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 2.4rem;
+    position: relative;
+}
+
+.portfolio-thumb::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+    background-size: 18px 18px;
+}
+
+.tag-pill {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    background: rgba(0, 180, 255, 0.12);
+    color: #0088CC;
+}
+
+/* ===== FOOTER ===== */
+.footer-apex {
+    background: #041830;
+    color: #94A3B8;
+    padding: 4rem 0 2rem;
+    border-top: 1px solid rgba(0, 180, 255, 0.15);
+}
+
+.footer-apex a {
+    color: #CBD5E1;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.footer-apex a:hover { color: var(--apex-cyan); }
+
+/* ===== AGENDAMENTO ===== */
+.slot-btn {
+    border: 1px solid #CBD5E1;
+    background: #FFF;
+    border-radius: 8px;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.88rem;
+    font-weight: 500;
+    transition: all 0.15s;
+}
+
+.slot-btn.selected,
+.slot-btn:hover {
+    background: var(--apex-cyan);
+    border-color: var(--apex-cyan);
+    color: #041830;
+    font-weight: 700;
+}
+
+/* Mobile */
+@media (max-width: 991.98px) {
+    .navbar-collapse {
+        background: #081221;
+        border-radius: 14px;
+        padding: 1rem;
+        margin-top: 0.75rem;
+        border: 1px solid rgba(0, 180, 255, 0.18);
+    }
+
+    .navbar-apex .nav-link {
+        padding: 0.6rem 0.75rem !important;
+    }
+
+    .hero-section {
+        padding: 4rem 0 3.5rem;
+    }
+}
