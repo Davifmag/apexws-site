@@ -14,7 +14,8 @@
    <nav class="navbar navbar-expand-lg navbar-dark navbar-apex sticky-top py-3">
     <div class="container">
       <a href="index.html" class="brand-logo">
-        <svg width="44" height="34" viewBox="0 0 180 110" fill="none">
+        <img src="screenshots/ApexWS_tema_escuro_sem_fundo.png" alt="Apex - Web Solutions" class="brand-logo-img">
+        <!--<svg width="44" height="34" viewBox="0 0 180 110" fill="none">
           <path d="M75 12L128 72H105L75 36L45 72H22L75 12Z" fill="#072A52" stroke="#00B4FF" stroke-width="1.5"/>
           <path d="M75 48L100 78L75 70L50 78L75 48Z" fill="#00B4FF"/>
           <path d="M108 62H130L142 49" stroke="#00B4FF" stroke-width="4" stroke-linecap="round"/>
@@ -23,8 +24,8 @@
           <circle cx="154" cy="52" r="5" stroke="#00B4FF" stroke-width="3.5"/>
           <path d="M116 78H142L160 62" stroke="#00B4FF" stroke-width="4" stroke-linecap="round"/>
           <circle cx="162" cy="60" r="5" stroke="#00B4FF" stroke-width="3.5"/>
-        </svg>
-        <span class="brand-text"><span class="apex">Apex</span><span class="ws">WS</span></span>
+        </svg>-->
+        <!--<span class="brand-text"><span class="apex">Apex</span><span class="ws">WS</span></span>-->
       </a>
 
       <button type="button" class="navbar-toggler border-0" data-bs-toggle="collapse" data-bs-target="#navMenu">
@@ -57,17 +58,21 @@
     <section class="hero-section">
       <div class="container position-relative">
         <div class="row align-items-center g-5">
-          <div class="col-lg-7">
+
+          <!-- Coluna esquerda -->
+           <div class="col-lg-7">
             <div class="hero-badge mb-3">
               <span class="d-inline-block rounded-circle" style="width: 8px; height: 8px; background: #00B4FF;"></span>
               Apex - Web Solutions
             </div>
+
             <h1 class="hero-title mb-3">
               Tecnologia sob medida para elevar o <span class="highlight">ápice</span> do seu negócio.
             </h1>
             <p class="hero-sub mb-4">
-              Desenvolvimento de sistemas, plataformas SaaS e soluções web corporativas com performance, segurança e design moderno.
+              Desenvolvimento de sistemas, plataformas SaaS e soluções web corporativas com performance, segurança e design moderno. Gestão inteligente de agendas e contratos integrada ao seu fluxo.
             </p>
+
             <div class="d-flex flex-wrap gap-3">
               <button class="btn btn-cyan" data-bs-toggle="modal" data-bs-target="#modalAgendamento">
                 <i class="bi bi-calendar2-week me-2"></i> Agendar uma reunião
@@ -77,65 +82,69 @@
               </a>
             </div>
 
-            <div class="row g-4 mt-4 pt-3 border-top border-secondary border-opacity-25">
+            <!-- Estatísticas ao lado -->
+             <div class="row g-4 mt-4 pt-3 border-top border-secondary border-opacity-25">
               <div class="col-4">
                 <div class="stat-number">+50</div>
                 <small class="text-secondary">Projetos entregues</small>
               </div>
-            </div>
               <div class="col-4">
                 <div class="stat-number">99.9%</div>
                 <small class="text-secondary">Uptime em SaaS</small>
               </div>
-            </div>
               <div class="col-4">
                 <div class="stat-number">24/7</div>
                 <small class="text-secondary">Suporte dedicado</small>
               </div>
-            </div>
-          </div>
+             </div>
+           </div>
 
-          <div class="col-lg-5">
-            <div class="hero-mockup">
-              <div class="mockup-bar">
-                <span class="mockup-dot" style="background: #FF5F56;"></span>
-                <span class="mockup-dot" style="background: #FFBD2E;"></span>
-                <span class="mockup-dot" style="background: #27C93F;"></span>
-                <span class="ms-auto small text-secondary">app.apexws.com.br</span>
-              </div>
-              <div class="d-flex justify-content-between align-items-center mb-3">
-                <div>
-                  <div class="small text-secondary">Painel de Gestão</div>
-                  <div class="fw-bold fs-6">Agendas & Contratos</div>
+           <!-- Coluna direita: card do sistema -->
+            <div class="col-lg-5">
+              <div class="hero-mockup">
+                <div class="mockup-bar">
+                  <span class="mockup-dot" style="background: #FF5F56;"></span>
+                  <span class="mockup-dot" style="background: #FFBD2E;"></span>
+                  <span class="mockup-dot" style="background: #27C93F;"></span>
+                  <span class="ms-auto small text-secondary">app.apexws.com.br</span>
                 </div>
-                <span class="badge bg-success bg-opacity-25 text-success">Online</span>
-              </div>
-              <div class="row g-2 mb-3">
-                <div class="col-6">
-                  <div class="mockup-card">
-                    <div class="small text-secondary">Contratos ativos</div>
-                    <div class="fs-4 fw-bold text-white">128</div>
+
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <div>
+                    <div class="small text-secondary">Painel de Gestão</div>
+                    <div class="fw-bold fs-6">Agendas &amp; Contratos</div>
+                  </div>
+                  <span class="badge bg-success bg-opacity-25 text-success">Online</span>
+                </div>
+
+                <div class="row g-2 mb-3">
+                  <div class="col-6">
+                    <div class="mockup-card">
+                      <div class="small text-secondary">Contratos ativos</div>
+                      <div class="fs-4 fw-bold text-white">128</div>
+                    </div>
+                  </div>
+                  <div class="col-6">
+                    <div class="mockup-card">
+                      <div class="small text-secondary">Agendas hoje</div>
+                      <div class="fs-4 fw-bold" style="color: #00B4FF;">14</div>
+                    </div>
                   </div>
                 </div>
-                <div class="col-6">
-                  <div class="mockup-card">
-                    <div class="small text-secondary">Agendas hoje</div>
-                    <div class="fs-4 fw-bold text-white" style="color: #00B4FF;">14</div>
+
+                <div class="mockup-card">
+                  <div class="d-flex justify-content-between small mb-2">
+                    <span class="text-secondary">Próximo compromisso</span>
+                    <span style="color: #00B4FF;">09:30</span>
                   </div>
-                </div>
-              </div>
-              <div class="mockup-card">
-                <div class="d-flex justify-content-between small mb-2">
-                  <span class="text-secondary">Próximo compromisso</span>
-                  <span style="color: #00B4FF;">09:30</span>
-                </div>
-                <div class="fw-semibold small mb-1">Reunião de Alinhamento - Projeto SaaS</div>
-                <div class="progress" style="height: 6px; background: rgba(255, 255, 255, 0.08);">
-                  <div class="progress-bar" style="width: 72%; background: #00B4FF;"></div>
+                  <div class="fw-semibold small mb-1">Reunião de alinhamento - Projeto SaaS</div>
+                  <div class="progress" style="height:  6px; background: rgba(255, 255, 255, 0.08);">
+                    <div class="progress-bar" style="width: 72%; background: #00B4FF;"></div>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
+            
         </div>
       </div>
     </section>
@@ -190,15 +199,15 @@
       </section>
 
       <!-- FOOTER -->
-       <footer class="footer-apex">
+      <footer class="footer-apex">
         <div class="container">
           <div class="row g-4">
             <div class="col-lg-5">
-              <a href="index.html" class="brand-logo mb-3">
-                <span class="brand-text"><span class="apex">Apex</span><span class="ws">WS</span></span>
+              <a class="footer-brand" href="index.html">
+                <img src="screenshots/ApexWS_tema_escuro_sem_fundo.png" alt="ApexWS Web Solutions" class="footer-logo-img">
               </a>
-              <p class="small mb-0" style="max-width: 360px;">
-                Web Solutions, SaaS e desenvolvimento sob medida.
+              <p class="footer-desc">
+                SaaS e desenvolvimento sob medida. Conectando tecnologia e gestão para impulsionar resultados.
               </p>
             </div>
             <div class="col-6 col-lg-3">
@@ -219,9 +228,9 @@
             </div>
           </div>
           <hr class="border-secondary my-4 opacity-25">
-          <div class="small">© 2026 Apex - Web Solutions. Todos os direitos reservados.</div>
+          <div class="small">© 2026 ApexWS Web Solutions. Todos os direitos reservados.</div>
         </div>
-       </footer>
+      </footer>
 
        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
        <script src="assets/js/main.js"></script>

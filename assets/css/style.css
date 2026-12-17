@@ -28,7 +28,8 @@ h1, h2, h3, h4, h5, .brand-font {
     background: rgba(5, 11, 20, 0.88);
     backdrop-filter: blur(12px);
     border-bottom: 1px solid rgba(0, 180, 255, 0.15);
-    transition: all 0.03s ease;
+    padding-top: 0.65rem !important;
+    padding-bottom: 0.65rem !important;
 }
 
 .navbar-apex .nav-link {
@@ -71,8 +72,30 @@ h1, h2, h3, h4, h5, .brand-font {
 .brand-logo {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
     text-decoration: none;
+    height: 44px;
+    overflow: visible;
+}
+
+.brand-logo-img {
+    height: 44px;
+    width: auto;
+    display: block;
+    transform: scale(1.35);
+    transform-origin: left center;
+    filter: brightness(1.15) drop-shadow(0 0 8px rgba(0, 180, 255, 0.25));
+}
+
+/* Opcional caso for usar a imagem com fundo preto original */
+.brand-logo-img.bg-black-blend {
+    mix-blend-mode: screen;
+    filter: none;
+}
+
+@media (max-width: 991.98px) {
+    .brand-logo.img {
+        height: 46px;
+    }
 }
 
 .brand-text {
@@ -186,10 +209,14 @@ h1, h2, h3, h4, h5, .brand-font {
     padding: 1.25rem;
     box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
     backdrop-filter: blur(8px);
+    width: 100%;
+    max-width: 520px;
+    margin-left: auto;
 }
 
 .mockup-bar {
     display: flex;
+    align-items: center;
     gap: 6px;
     margin-bottom: 1rem;
 }
@@ -321,6 +348,42 @@ h1, h2, h3, h4, h5, .brand-font {
 }
 
 .footer-apex a:hover { color: var(--apex-cyan); }
+
+.footer-brand {
+    display: inline-block;
+    text-decoration: none;
+    margin-bottom: 0.4rem;
+    line-height: 0;
+}
+
+.footer-logo-img {
+    height: 56px;
+    width: auto;
+    display: block;
+    transform: scale(1.25);
+    transform-origin: left bottom;
+    filter: brightness(1.15) drop-shadow(0 0 10px rgba(0, 180, 255, 0.2));
+}
+
+.footer-desc {
+    color: #94A3B8;
+    font-size: 0.875rem;
+    max-width: 360px;
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+@media (max-width: 991.98px) {
+    .brand-logo-img {
+        height: 72px;
+        margin: -16px 0;
+    }
+
+    .footer-logo-img {
+        height: 96px;
+        margin: -22px 0 -18px 0;
+    }
+}
 
 /* ===== AGENDAMENTO ===== */
 .slot-btn {
