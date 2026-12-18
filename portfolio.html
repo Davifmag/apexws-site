@@ -10,10 +10,11 @@
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-    <nav class="navbar navbar-expand-lg navbar-dark navbar-apex sticky-top-py-3">
-        <div class="container">
-            <a href="index.html" class="brand-logo">
-                <img src="screenshots/ApexWS_tema_escuro_sem_fundo.png" alt="Apex - Web Solutions" class="brand-logo-img">
+  <!-- NAVBAR -->
+   <nav class="navbar navbar-expand-lg navbar-dark navbar-apex sticky-top py-3">
+    <div class="container">
+      <a href="index.html" class="brand-logo">
+        <img src="screenshots/ApexWS_tema_escuro_sem_fundo.png" alt="Apex - Web Solutions" class="brand-logo-img">
         <!--<svg width="44" height="34" viewBox="0 0 180 110" fill="none">
           <path d="M75 12L128 72H105L75 36L45 72H22L75 12Z" fill="#072A52" stroke="#00B4FF" stroke-width="1.5"/>
           <path d="M75 48L100 78L75 70L50 78L75 48Z" fill="#00B4FF"/>
@@ -25,26 +26,33 @@
           <circle cx="162" cy="60" r="5" stroke="#00B4FF" stroke-width="3.5"/>
         </svg>-->
         <!--<span class="brand-text"><span class="apex">Apex</span><span class="ws">WS</span></span>-->
-            </a>
-            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navMenu">
-                <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
-                    <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
-                    <li class="nav-item"><a href="sobre.html" class="nav-link">Sobre</a></li>
-                    <li class="nav-item"><a href="servicos.html" class="nav-link">Serviços</a></li>
-                    <li class="nav-item"><a href="portfolio.html" class="nav-link">Portfólio</a></li>
-                    <li class="nav-item"><a href="blog.html" class="nav-link">Blog</a></li>
-                    <li class="nav-item"><a href="contato.html" class="nav-link">Contato</a></li>
-                </ul>
-                <div class="d-flex flex-column flex-lg-row gap-2">
-                    <a href="https://sistema.apexws.com.br" class="btn btn-outline-cyan btn-sm px-3">Área do Cliente</a>
-                    <button class="btn btn-cyan btn-sm px-3" data-bs-toggle="modal" data-bs-target="#modalAgendamento">Agendar</button>
-                </div>
-            </div>
+      </a>
+
+      <button type="button" class="navbar-toggler border-0" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a href="index.html" class="nav-link active">Home</a></li>
+          <li class="nav-item"><a href="sobre.html" class="nav-link">Sobre</a></li>
+          <li class="nav-item"><a href="servicos.html" class="nav-link">Serviços</a></li>
+          <li class="nav-item"><a href="portfolio.html" class="nav-link">Portfólio</a></li>
+          <li class="nav-item"><a href="blog.html" class="nav-link">Blog</a></li>
+          <li class="nav-item"><a href="contato.html" class="nav-link">Contato</a></li>
+        </ul>
+        <div class="d-flex flex-column flex-lg-row gap-2 align-items-stretch align-items-lg-center">
+          <!-- Trocar pela URL real do sistema de agendas / contratos -->
+           <a href="https://agenda.apexws.com.br" target="_blank" rel="nooper" class="btn btn-outline-cyan btn-sm px-3">
+            <i class="bi bi-box-arrow-in-right me-1"></i> Área do Cliente
+           </a>
+           <button class="btn btn-cyan btn-sm px-3" data-bs-toggle="modal" data-bs-target="#modalAgendamento">
+            <i class="bi bi-calendar-check me-1"></i> Agendar
+           </button>
         </div>
-    </nav>
+      </div>
+    </div>
+   </nav>
 
     <section class="page-header">
         <div class="container">
