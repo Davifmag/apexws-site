@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: apexws-site
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.4
+      - key: CONTATO_DESTINO
+        value: contato@apexws.com.br
+
+  - type: cron
+    name: apexws-lembretes
+    runtime: python
+    schedule: "0 9 * * *"
+    buildCommand: pip install -r requirements.txt
+    startCommand: python jobs/lembretes.python
+    envVars:
+      - key: ALERTA_WEBHOOK
+        sync: false
