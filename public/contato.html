@@ -14,7 +14,7 @@
    <nav class="navbar navbar-expand-lg navbar-dark navbar-apex sticky-top py-3">
     <div class="container">
       <a href="index.html" class="brand-logo">
-        <img src="screenshots/ApexWS_tema_escuro_sem_fundo.png" alt="Apex - Web Solutions" class="brand-logo-img">
+        <img src="assets/img/ApexWS_tema_escuro_sem_fundo.png" alt="Apex - Web Solutions" class="brand-logo-img">
         <!--<svg width="44" height="34" viewBox="0 0 180 110" fill="none">
           <path d="M75 12L128 72H105L75 36L45 72H22L75 12Z" fill="#072A52" stroke="#00B4FF" stroke-width="1.5"/>
           <path d="M75 48L100 78L75 70L50 78L75 48Z" fill="#00B4FF"/>
@@ -68,19 +68,19 @@
                 <div class="col-lg-7">
                     <div class="feature-card">
                         <h4 class="fw-bold mb-3">Envie uma mensagem</h4>
-                        <form onsubmit="event.preventDefault(); alert('Mensagem enviada! (Protótipo Visual)');">
+                        <form id="formContato">
                             <div class="row g-3">
                                 <div class="col-md-6">
                                     <label class="form-label small fw-semibold">Nome</label>
-                                    <input type="text" class="form-control" placeholder="Seu nome" required>
+                                    <input type="text" name="nome" class="form-control" id="formContato" placeholder="Seu nome" required>
                                 </div>
                                 <div class="col-md-6">
                                     <label class="form-label small fw-semibold">e-Mail ou WhatsApp</label>
-                                    <input type="text" class="form-control" placeholder="contato@empresa.com" required>
+                                    <input type="text" name="contato" class="form-control" id="formContato" placeholder="contato@empresa.com" required>
                                 </div>
                                 <div class="col-12">
                                     <label class="form-label small fw-semibold">Assunto</label>
-                                    <select class="form-select">
+                                    <select name="assunto" class="form-select" id="formContato">
                                         <option>Desenvolvimento de Sistema</option>
                                         <option>Plataforma SaaS</option>
                                         <option>Gestão de Agendas & Contratos</option>
@@ -89,7 +89,7 @@
                                 </div>
                                 <div class="col-12">
                                     <label class="form-label small fw-semibold">Mensagem</label>
-                                    <textarea class="form-control" rows="4" placeholder="Conte brevemente sua necessidade..." required></textarea>
+                                    <textarea name="mensagem" class="form-control" rows="4" id="formContato" placeholder="Conte brevemente sua necessidade..." required></textarea>
                                 </div>
                                 <div class="col-12 d-flex flex-wrap gap-2">
                                     <button type="submit" class="btn btn-cyan">Enviar mensagem</button>
@@ -99,6 +99,27 @@
                                 </div>
                             </div>
                         </form>
+
+                        <script>
+                          document.getElementById("formContato").addEventListener("submit", async (e) => {
+                            e.preventDefault();
+                            const payload = {
+                              nome: document.querySelector('[name="nome"]').value,
+                              contato: document.querySelector('[name="contato"]').value,
+                              assunto: document.querySelector('[name="assunto"]').value,
+                              mensagem: document.querySelector('[name="mensagem"]').value
+                            };
+                            const res = await fetch("/api/contato", {
+                              method: "POST",
+                              headers: { "Content-Type": "application/json" },
+                              body: JSON.stringify(payload)
+                            });
+                            const data = await res.json();
+                            alert(data.ok ? "Mensagem enviada!" : (data.erro || "Erro ao enviar."));
+                            if (data.ok) e.target.reset();
+                          });
+                        </script>
+
                     </div>
                 </div>
                 <div class="col-lg-5">
@@ -125,7 +146,7 @@
           <div class="row g-4">
             <div class="col-lg-5">
               <a class="footer-brand" href="index.html">
-                <img src="screenshots/ApexWS_tema_escuro_sem_fundo.png" alt="ApexWS Web Solutions" class="footer-logo-img">
+                <img src="assets/img/ApexWS_tema_escuro_sem_fundo.png" alt="ApexWS Web Solutions" class="footer-logo-img">
               </a>
               <p class="footer-desc">
                 SaaS e desenvolvimento sob medida. Conectando tecnologia e gestão para impulsionar resultados.
