@@ -20,7 +20,7 @@ def api_contato():
         return jsonify({"ok": False, "erro": "Preencha nome, contato e mensagem."}), 400
     
     api_key = os.getenv("RESEND_API_KEY")
-    remetente = os.getenv("RESEND_FROM", "ApexWS <onboarding@resend.dev>")
+    remetente = os.getenv("RESEND_FROM", "ApexWS <contato@apexws.com.br>")
     destino = os.getenv("CONTATO_DESTINO", "contato@apexws.com.br")
 
     if not api_key:
