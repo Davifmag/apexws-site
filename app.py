@@ -45,7 +45,7 @@ def api_contato():
     if "@" in contato:
         payload["reply_to"] = contato
 
-    response = request.post(
+    response = requests.post(
         "https://api.resend.com/emails",
         headers={
             "Authorization": f"Bearer {api_key}",
