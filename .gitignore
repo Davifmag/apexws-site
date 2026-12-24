@@ -1,4 +1,5 @@
 venv/
+.venv/
 __pycache__/
 Old/
 *.pyc
@@ -6,3 +7,4 @@ Old/
 build/
 dist/
 *.spec
+.DS_Store
