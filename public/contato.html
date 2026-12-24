@@ -69,54 +69,92 @@
                     <div class="feature-card">
                         <h4 class="fw-bold mb-3">Envie uma mensagem</h4>
                         <form id="formContato">
-                            <div class="row g-3">
-                                <div class="col-md-6">
-                                    <label class="form-label small fw-semibold">Nome</label>
-                                    <input type="text" name="nome" class="form-control" placeholder="Seu nome" required>
-                                </div>
-                                <div class="col-md-6">
-                                    <label class="form-label small fw-semibold">e-Mail ou WhatsApp</label>
-                                    <input type="text" name="contato" class="form-control" placeholder="contato@empresa.com" required>
-                                </div>
-                                <div class="col-12">
-                                    <label class="form-label small fw-semibold">Assunto</label>
-                                    <select name="assunto" class="form-select">
-                                        <option>Desenvolvimento de Sistema</option>
-                                        <option>Plataforma SaaS</option>
-                                        <option>Gestão de Agendas & Contratos</option>
-                                        <option>Outros serviços</option>
-                                    </select>
-                                </div>
-                                <div class="col-12">
-                                    <label class="form-label small fw-semibold">Mensagem</label>
-                                    <textarea name="mensagem" class="form-control" rows="4" placeholder="Conte brevemente sua necessidade..." required></textarea>
-                                </div>
-                                <div class="col-12 d-flex flex-wrap gap-2">
-                                    <button type="submit" class="btn btn-cyan">Enviar mensagem</button>
-                                    <a href="https://wa.me/5517996502534" target="_blank" class="btn btn-outline-success">
-                                    <i class="bi bi-whatsapp me-1"></i> Chamar no WhatsApp
-                                    </a>
-                                </div>
+                          <div class="row g-3">
+                            <div class="col-md-6">
+                              <label class="form-label small fw-semibold">Nome</label>
+                              <input type="text" name="nome" class="form-control" placeholder="Seu nome" required>
                             </div>
+                            <div class="col-md-6">
+                              <label class="form-label small fw-semibold">e-Mail ou WhatsApp</label>
+                              <input type="text" name="contato" class="form-control" placeholder="contato@empresa.com" required>
+                            </div>
+                            <div class="col-12">
+                              <label class="form-label small fw-semibold">Assunto</label>
+                              <select name="assunto" class="form-select">
+                                <option>Desenvolvimento de Sistema</option>
+                                <option>Plataforma SaaS</option>
+                                <option>Gestão de Agendas & Contratos</option>
+                                <option>Outros serviços</option>
+                              </select>
+                            </div>
+                            <div class="col-12">
+                              <label class="form-label small fw-semibold">Mensagem</label>
+                              <textarea name="mensagem" class="form-control" rows="4" placeholder="Conte brevemente sua necessidade..." required></textarea>
+                            </div>
+                            <div class="col-12 d-flex flex-wrap gap-2">
+                              <button type="submit" id="btnEnviar" class="btn btn-cyan">Enviar mensagem</button>
+                              <a href="https://wa.me/5517996502534" target="_blank" class="btn btn-outline-success">
+                                <i class="bi bi-whatsapp me-1"></i> Chamar no WhatsApp
+                              </a>
+                            </div>
+                            <div class="col-12" id="msgStatus"></div>
+                          </div>
                         </form>
 
                         <script>
-                          document.getElementById("formContato").addEventListener("submit", async (e) => {
-                            e.preventDefault();
-                            const payload = {
-                              nome: document.querySelector('[name="nome"]').value,
-                              contato: document.querySelector('[name="contato"]').value,
-                              assunto: document.querySelector('[name="assunto"]').value,
-                              mensagem: document.querySelector('[name="mensagem"]').value
-                            };
-                            const res = await fetch("/api/contato", {
-                              method: "POST",
-                              headers: { "Content-Type": "application/json" },
-                              body: JSON.stringify(payload)
+                          document.addEventListener("DOMContentLoaded", () => {
+                            const form = document.getElementById("formContato");
+                            if (!form) return;
+
+                            form.addEventListener("submit", async (e) => {
+                              e.preventDefault();
+
+                              const btn = form.querySelector('button[type="submit"]');
+                              const status = document.getElementById("msgStatus");
+                              const fd = new FormData(form);
+
+                              const payload = {
+                                nome: (fd.get("nome") || "").toString().trim(),
+                                contato: (fd.get("contato") || "").toString().trim(),
+                                assunto: (fd.get("assunto") || "").toString().trim(),
+                                mensagem: (fd.get("mensagem") || "").toString().trim()
+                              };
+
+                              if(!payload.nome || !payload.contato || !payload.mensagem) {
+                                status.innerHTML = `<div class="alert alert-warning py-2 mb-0">Preencha todos os campos obrigatórios.</div>`;
+                                return;
+                              }
+
+                              const textoOriginal = btn.textContent;
+                              btn.disabled = true;
+                              btn.textContent = "Enviando...";
+                              status.innerHTML = "";
+
+                              try {
+                                const res = await fetch("/api/contato", {
+                                  method: "POST",
+                                  headers: { "Content-Type": "application/json" },
+                                  body: JSON.stringify(payload)
+                                });
+
+
+                                const texto = await res.text();
+                                let data = {};
+                                try { data = JSON.parse(texto); } catch{}
+
+                                if(!res.ok || !data.ok) {
+                                  throw new Error(data.erro || `Erro HTTP ${res.status}`);
+                                }
+
+                                status.innerHTML = `<div class="alert alert-success py-2 mb-0">Mensagem enviada com sucesso! Entraremos em contato em breve.</div>`;
+                                form.reset();
+                              } catch (err) {
+                                status.innerHTML = `<div class="alert alert-danger py-2 mb-0">Não foi possível enviar: ${err.message}</div>`;
+                              } finally {
+                                btn.disabled = false;
+                                btn.textContent = textoOriginal;
+                              }
                             });
-                            const data = await res.json();
-                            alert(data.ok ? "Mensagem enviada!" : (data.erro || "Erro ao enviar."));
-                            if (data.ok) e.target.reset();
                           });
                         </script>
 
