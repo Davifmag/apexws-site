@@ -9,6 +9,26 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="shortcut icon" href="assets/img/logotipo_apexws.png" type="image/x-icon">
+
+    <!-- SEO básico -->
+     <meta name="description" content="Fale com a ApexWS ou agende um horário diretamente pela nossa agenda.">
+     <meta name="author" content="Apex Web Solutions">
+     <link rel="canonical" href="https://app.apexws.com.br/contato.html">
+
+     <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Apex Web Solutions">
+    <meta property="og:locale" content="pt-BR">
+    <meta property="og:title" content="Contato - Apex Web Solutions">
+    <meta property="og:description" content="Fale com a ApexWS ou agende um horário diretamente pela nossa agenda.">
+    <meta property="og:url" content="https://app.apexws.com.br/contato.html">
+    <meta property="og:image" content="https://app.apexws.com.br/assets/img/apex-logo-dark.png">
+
+    <!-- Twitter/X -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="ApexWS - Web Solutions, SaaS & Desenvolvimento">
+    <meta name="twitter:description" content="Tecnologia sob medida para elevar o ápice do seu negócio.">
+    <meta name="twitter:image" content="https://app.apexws.com.br/assets/img/apex-logo-dark.png">
 </head>
 <body>
   <!-- NAVBAR -->
@@ -69,8 +89,13 @@
                 <div class="col-lg-7">
                     <div class="feature-card">
                         <h4 class="fw-bold mb-3">Envie uma mensagem</h4>
-                        <form id="formContato">
+                        <form id="formContato" novalidate>
                           <div class="row g-3">
+                            <div class="d-none" aria-hidden="true">
+                              <label>Site</label>
+                              <input type="text" name="website" tabindex="-1" autocomplete="off">
+                            </div>
+                            <input type="hidden" name="ts" id="formTs">
                             <div class="col-md-6">
                               <label class="form-label small fw-semibold">Nome</label>
                               <input type="text" name="nome" class="form-control" placeholder="Seu nome" required>
@@ -105,7 +130,11 @@
                         <script>
                           document.addEventListener("DOMContentLoaded", () => {
                             const form = document.getElementById("formContato");
+                            const tsInput = document.getElementById("formTs");
                             if (!form) return;
+
+                            // Marca o horário de abertura do formulário
+                            if (tsInput) tsInput.value = Math.floor(Date.now() / 1000);
 
                             form.addEventListener("submit", async (e) => {
                               e.preventDefault();
@@ -118,7 +147,9 @@
                                 nome: (fd.get("nome") || "").toString().trim(),
                                 contato: (fd.get("contato") || "").toString().trim(),
                                 assunto: (fd.get("assunto") || "").toString().trim(),
-                                mensagem: (fd.get("mensagem") || "").toString().trim()
+                                mensagem: (fd.get("mensagem") || "").toString().trim(),
+                                website: (fd.get("website") || "").toString().trim(),
+                                ts: Number(fd.get("ts") || 0)
                               };
 
                               if(!payload.nome || !payload.contato || !payload.mensagem) {
@@ -138,12 +169,8 @@
                                   body: JSON.stringify(payload)
                                 });
 
-
-                                const texto = await res.text();
-                                let data = {};
-                                try { data = JSON.parse(texto); } catch{}
-
-                                if(!res.ok || !data.ok) {
+                                const data = await res.json().catch(() => ({}));
+                                if (!res.ok || !data.ok) {
                                   throw new Error(data.erro || `Erro HTTP ${res.status}`);
                                 }
 
