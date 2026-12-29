@@ -7,16 +7,34 @@ services:
     startCommand: gunicorn app:app --bind 0.0.0.0:$PORT
     envVars:
       - key: PYTHON_VERSION
-        value: 3.12.4
+        value: 3.14.0
+      - key: RESEND_API_KEY
+        sync: false
+      - key: RESEND_FROM
+        value: ApexWS <contato@apexws.com.br>
       - key: CONTATO_DESTINO
         value: contato@apexws.com.br
+      - key: INTERNAL_API_KEY
+        sync: false
+      - key: SISTEMA_API_URL
+        sync: false
+      - key: SISTEMA_API_KEY
+        sync: false
 
   - type: cron
     name: apexws-lembretes
     runtime: python
-    schedule: "0 9 * * *"
+    schedule: "0 8 * * *" # Todo dia às 08:00 UTC (05:00 horário de Brasília)
     buildCommand: pip install -r requirements.txt
-    startCommand: python jobs/lembretes.python
+    startCommand: python jobs/lembretes.py
     envVars:
-      - key: ALERTA_WEBHOOK
+      - key: RESEND_API_KEY
+        sync: false
+      - key: RESEND_FROM
+        value: ApexWS <contato@apexws.com.br
+      - key: CONTATO_DESTINO
+        value: contato@apexws.com.br
+      - key: SISTEMA_API_URL
+        sync: false
+      - key: SISTEMA_API_KEY
         sync: false

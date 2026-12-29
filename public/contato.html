@@ -166,7 +166,9 @@
                                 const res = await fetch("/api/contato", {
                                   method: "POST",
                                   headers: { "Content-Type": "application/json" },
-                                  body: JSON.stringify(payload)
+                                  body: JSON.stringify(payload),
+                                  website: (fd.get("website") || "").toString().trim(),
+                                  ts: Number(fd.get("ts") || 0)
                                 });
 
                                 const data = await res.json().catch(() => ({}));
